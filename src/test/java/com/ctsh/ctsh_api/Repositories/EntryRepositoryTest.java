@@ -12,6 +12,7 @@ import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabas
 
 import com.ctsh.ctsh_api.Models.Entry;
 import com.ctsh.ctsh_api.Models.User;
+import com.ctsh.ctsh_api.Models.Enum.UserType;
 
 @DataJpaTest 
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
@@ -28,6 +29,7 @@ public class EntryRepositoryTest {
     user.setName("John Doe");
     user.setEmail("john.doe@example.com");
     user.setProfilePicture("test.jpg");
+    user.setUserType(UserType.HUMAN);
     user.setPassword("password");
     user.setRole(com.ctsh.ctsh_api.Models.Enum.Role.USER);
     userRepository.save(user);

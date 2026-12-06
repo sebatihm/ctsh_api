@@ -14,6 +14,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 
 import com.ctsh.ctsh_api.Models.User;
 import com.ctsh.ctsh_api.Models.Enum.Role;
+import com.ctsh.ctsh_api.Models.Enum.UserType;
 
 @DataJpaTest 
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
@@ -30,6 +31,7 @@ public class UserRepositoryTest {
 
     user.setName("Sebastian");
     user.setEmail("sebastian@test.com");
+    user.setUserType(UserType.HUMAN);
     user.setPassword("hashed-password");
     user.setProfilePicture("image.png");
     user.setRole(Role.USER);
@@ -58,6 +60,7 @@ public class UserRepositoryTest {
 
     user.setPassword("hashed-password");
     user.setProfilePicture("image.png");
+    user.setUserType(UserType.HUMAN);
     user.setRole(Role.USER);
 
     userRepository.save(user);
@@ -74,6 +77,7 @@ public class UserRepositoryTest {
     user.setName("Sebastian");
     user.setEmail("sebastian@test.com");
     user.setPassword("hashed-password");
+    user.setUserType(UserType.HUMAN);
     user.setProfilePicture("image.png");
     user.setRole(Role.USER);
 
@@ -83,6 +87,7 @@ public class UserRepositoryTest {
     user2.setName("Alice");
     user2.setEmail("sebastian@test.com");
     user2.setPassword("hashed-password");
+    user2.setUserType(UserType.HUMAN);
     user2.setProfilePicture("image2.png");
     user2.setRole(Role.USER);
 
@@ -108,6 +113,7 @@ public class UserRepositoryTest {
     user.setName("Sebastian");
     user.setEmail("sebastian@test.com");
     user.setPassword("hashed-password");
+    user.setUserType(UserType.HUMAN);
     user.setProfilePicture("image.png");
     user.setRole(Role.USER);
 

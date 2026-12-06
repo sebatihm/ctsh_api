@@ -11,6 +11,7 @@ import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabas
 import com.ctsh.ctsh_api.Models.Mail;
 import com.ctsh.ctsh_api.Models.User;
 import com.ctsh.ctsh_api.Models.Enum.Role;
+import com.ctsh.ctsh_api.Models.Enum.UserType;
 
 @DataJpaTest 
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
@@ -26,6 +27,7 @@ public class MailRepositoryTest {
     User user = new User();
     user.setName("John Doe");
     user.setEmail("john.doe@example.com");
+    user.setUserType(UserType.HUMAN);
     user.setProfilePicture("test.jpg");
     user.setPassword("password");
     user.setRole(Role.USER);
@@ -35,6 +37,7 @@ public class MailRepositoryTest {
     User recipient = new User();
     recipient.setName("Jane Smith");
     recipient.setEmail("jane.smith@example.com");
+    recipient.setUserType(UserType.HUMAN);
     recipient.setProfilePicture("test2.jpg");
     recipient.setPassword("password2");
     recipient.setRole(Role.USER);

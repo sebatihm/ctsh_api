@@ -34,6 +34,7 @@ import com.ctsh.ctsh_api.Exceptions.ResourceNotFoundException;
 import com.ctsh.ctsh_api.Mappers.UserMapper;
 import com.ctsh.ctsh_api.Models.User;
 import com.ctsh.ctsh_api.Models.Enum.Role;
+import com.ctsh.ctsh_api.Models.Enum.UserType;
 import com.ctsh.ctsh_api.Repositories.UserRepository;
 
 @ExtendWith(MockitoExtension.class)
@@ -102,6 +103,7 @@ class UserServiceTest {
     return new UserRequestDto(
       "Test User",
       "example123@email.com",
+      UserType.HUMAN,
       "password",
       file
     );
@@ -118,6 +120,7 @@ class UserServiceTest {
     return new UserRequestDto(
       "Test User Updated",
       "example123@email.com",
+      UserType.HUMAN,
       "password",
       file
     );

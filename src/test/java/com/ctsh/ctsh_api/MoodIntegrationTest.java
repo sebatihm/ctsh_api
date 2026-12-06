@@ -49,6 +49,7 @@ public class MoodIntegrationTest {
 
     user.setName("John Doe");
     user.setEmail("john@example.com");
+    user.setUserType(com.ctsh.ctsh_api.Models.Enum.UserType.HUMAN);
     user.setProfilePicture("profile.jpg");
     user.setPassword(passwordEncoder.encode("password123"));
     user.setRole( role == "ADMIN" ? Role.ADMIN : Role.USER);

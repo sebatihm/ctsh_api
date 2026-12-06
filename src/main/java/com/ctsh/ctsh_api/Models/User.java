@@ -1,6 +1,7 @@
 package com.ctsh.ctsh_api.Models;
 
 import com.ctsh.ctsh_api.Models.Enum.Role;
+import com.ctsh.ctsh_api.Models.Enum.UserType;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -30,6 +31,11 @@ public class User {
   @Getter @Setter
   @Column(nullable = false)
   private String password;
+
+  @Enumerated(EnumType.STRING)
+  @Getter @Setter
+  @Column(nullable = false, length = 20)
+  private UserType userType;
 
   @Enumerated(EnumType.STRING)
   @Getter @Setter

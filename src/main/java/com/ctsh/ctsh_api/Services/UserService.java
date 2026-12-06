@@ -64,6 +64,7 @@ public class UserService implements UserDetailsService {
     user.setEmail(dto.email());
     user.setPassword(passwordHash);
     user.setProfilePicture(profilePicture);
+    user.setUserType(dto.userType());
     user.setRole(Role.USER);
     return userMapper.toResponseDto(userRepository.save(user));
   }

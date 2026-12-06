@@ -58,6 +58,7 @@ public class EntryIntegrationTest {
     user.setName("John Doe");
     user.setEmail(email);
     user.setProfilePicture("profile.jpg");
+    user.setUserType(com.ctsh.ctsh_api.Models.Enum.UserType.HUMAN);
     user.setPassword(passwordEncoder.encode("password123"));
     user.setRole( role == "ADMIN" ? Role.ADMIN : Role.USER);
 
