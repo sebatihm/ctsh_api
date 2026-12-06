@@ -101,6 +101,7 @@ public class UserControllerTest {
         .param("name", "John Doe")
         .param("email", "john.doe@example.com")
         .param("password", "password123")
+        .param("userType", "HUMAN")
         )
     .andExpect(status().isCreated());
 

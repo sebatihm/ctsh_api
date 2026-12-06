@@ -19,6 +19,7 @@ import org.springframework.test.web.servlet.MvcResult;
 import com.ctsh.ctsh_api.Models.Mail;
 import com.ctsh.ctsh_api.Models.User;
 import com.ctsh.ctsh_api.Models.Enum.Role;
+import com.ctsh.ctsh_api.Models.Enum.UserType;
 import com.ctsh.ctsh_api.Repositories.MailRepository;
 import com.ctsh.ctsh_api.Repositories.UserRepository;
 
@@ -45,6 +46,7 @@ public class MailIntegrationTest {
 
     user.setName("Test User");
     user.setEmail(email);
+    user.setUserType(UserType.HUMAN);
     user.setProfilePicture("profile.jpg");
     user.setPassword(passwordEncoder.encode("password123"));
     user.setRole( role == "ADMIN" ? Role.ADMIN : Role.USER);

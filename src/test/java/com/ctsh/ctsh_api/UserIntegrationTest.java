@@ -13,6 +13,7 @@ import org.springframework.test.web.servlet.MvcResult;
 
 import com.ctsh.ctsh_api.Models.User;
 import com.ctsh.ctsh_api.Models.Enum.Role;
+import com.ctsh.ctsh_api.Models.Enum.UserType;
 import com.ctsh.ctsh_api.Repositories.UserRepository;
 
 import jakarta.servlet.http.Cookie;
@@ -62,6 +63,7 @@ class UserIntegrationTest {
     user.setName("John Doe");
     user.setEmail("john@example.com");
     user.setProfilePicture("profile.jpg");
+    user.setUserType(UserType.HUMAN);
     user.setPassword(passwordEncoder.encode("password123"));
     user.setRole( role == "ADMIN" ? Role.ADMIN : Role.USER);
 
@@ -136,6 +138,7 @@ class UserIntegrationTest {
         .file(file)
         .param("name", "John Doe")
         .param("email", "john.doe@example.com")
+        .param("userType", "HUMAN")        
         .param("password", "password123")
         )
     .andExpect(status().isCreated());
@@ -157,6 +160,7 @@ class UserIntegrationTest {
       multipart("/user")
         .file(file)
         .param("name", "Jane Doe")
+        .param("userType", "HUMAN")
         .param("email", "john@example.com")
         .param("password", "password123")
         )
@@ -249,6 +253,7 @@ class UserIntegrationTest {
           .param("name", "Jane Doe")
           .param("email", "jane@example.com")
           .param("password", "password123")
+          .param("userType", "HUMAN")
     )
     .andExpect(status().isCreated())
     .andExpect(jsonPath(
